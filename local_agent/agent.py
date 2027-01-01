@@ -364,6 +364,10 @@ def baue_systemprompt():
 # ============================================================
 class LocalLLM:
     def __init__(self, model_pfad, ctx=4096):
+        # Termux meldet sys.platform='android'; llama_cpp braucht 'linux'
+        import sys as _sys
+        if _sys.platform == "android":
+            _sys.platform = "linux"
         from llama_cpp import Llama
         self.llm = Llama(
             model_path=model_pfad,

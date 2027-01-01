@@ -12,8 +12,11 @@ android.allow_backup = True
 android.archs = arm64-v8a
 android.minapi = 24
 android.api = 34
+android.ndk = 25b
 android.accept_sdk_license = True
+android.skip_update = True
 p4a.branch = v2024.01.21
+p4a.commit = 957a3e5f8c270f7aa648ba185e5a68c1077a798d
 # Weniger parallel wegen Handy-RAM
 p4a.setup_env = MAKEFLAGS=-j2
 
