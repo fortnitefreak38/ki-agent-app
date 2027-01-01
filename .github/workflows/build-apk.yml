@@ -47,6 +47,16 @@ jobs:
             "platform-tools" "platforms;android-34" "build-tools;34.0.0"
           $SDK/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK --list_installed
 
+      # Buildozer 1.6.0 erwartet altes SDK-Layout "<sdk>/tools/bin/sdkmanager",
+      # moderne cmdline-tools liegen unter cmdline-tools/latest/bin – Wrapper setzen
+      - name: sdkmanager-Kompatibilitäts-Wrapper
+        run: |
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          mkdir -p $SDK/tools/bin
+          printf '#!/bin/bash\nexec %s/cmdline-tools/latest/bin/sdkmanager --sdk_root=%s "$@"\n' "$SDK" "$SDK" > $SDK/tools/bin/sdkmanager
+          chmod +x $SDK/tools/bin/sdkmanager
+          $SDK/tools/bin/sdkmanager --list_installed | head -6
+
       - name: NDK r25b bereitstellen
         run: |
           PLAT=$HOME/.buildozer/android/platform
