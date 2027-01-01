@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.buildozer/
+bin/
+build.log
+*.apk
+local_agent/__pycache__/
