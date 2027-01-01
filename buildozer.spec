@@ -13,7 +13,7 @@ android.archs = arm64-v8a
 android.minapi = 24
 android.api = 34
 android.accept_sdk_license = True
-p4a.branch = master
+p4a.branch = v2026.05.09
 # Weniger parallel wegen Handy-RAM
 p4a.setup_env = MAKEFLAGS=-j2
 
