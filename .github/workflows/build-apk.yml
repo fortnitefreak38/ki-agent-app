@@ -24,7 +24,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential git zip unzip \
-            autoconf libtool pkg-config \
+            autoconf automake libtool libltdl-dev gettext pkg-config \
             zlib1g-dev libncurses-dev libffi-dev libssl-dev cmake ccache
 
       - name: Buildozer installieren
